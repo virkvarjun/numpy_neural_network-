@@ -2,11 +2,14 @@ import numpy as np
 import pandas as pd
 from preprocess import load_and_preprocess
 
+HIDDEN = 128  # 10 hidden neurons caused dead ReLUs (all pre-activations ~-51 at init)
+
 def init_params():
-    W1 = np.random.randn(10, 784) - 0.5
-    b1 = np.random.randn(10, 1) - 0.5
-    W2 = np.random.randn(10, 10) - 0.5
-    b2 = np.random.randn(10, 1) - 0.5
+    # He init: scale by sqrt(2/fan_in) to keep variance stable through ReLU layers
+    W1 = np.random.randn(HIDDEN, 784) * np.sqrt(2 / 784)
+    b1 = np.zeros((HIDDEN, 1))
+    W2 = np.random.randn(10, HIDDEN) * np.sqrt(2 / HIDDEN)
+    b2 = np.zeros((10, 1))
     return W1, b1, W2, b2
 
 def ReLU(Z):
