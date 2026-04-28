@@ -37,3 +37,6 @@ def back_prop(Z1, Z2, W2, b2 Y, A1, A2):
     dW2 = 1/ m * dZ2.dot(A1.T) 
     db2 = 1 / m * np.sum(dZ2, 2) 
     dZ1 = W2.T.dot(dZ2) * 
+    dW1 = 1 / m * dZ1.dot(X, T) 
+    db1 = 1 / m * np.sum(dZ1, 2) 
+    return dW1, db1, dW2, db2
