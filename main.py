@@ -26,6 +26,14 @@ def one_hot(Y):
     oen_hot_Y[np.arange(Y.size), Y] = 1 # specify which row should be 1 
     one_hot_Y = one_hot_Y.T
     return one_hot_Y 
-    
+
+def deriv_ReLU(Z): 
+    return Z > 0  # Derivative of a y=x line is one 
+
 def back_prop(Z1, Z2, W2, b2 Y, A1, A2): 
-    
+    m = Y.size() 
+    one_hot_Y = one_hot(Y) 
+    dZ2 = A2 - one_hot(Y) 
+    dW2 = 1/ m * dZ2.dot(A1.T) 
+    db2 = 1 / m * np.sum(dZ2, 2) 
+    dZ1 = W2.T.dot(dZ2) * 
