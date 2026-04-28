@@ -66,3 +66,5 @@ def grandient_descent(X, Y, iterations, alpha):
             print("Accuracy: ", get_accuracy(get_predictions(A2), Y))
 
     return W1, b1, W2, b2
+
+W1, b1, W2, b2 = gradient_descent(X_train, Y_train, iterations=1000, alpha=0.01)
