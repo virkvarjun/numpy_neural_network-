@@ -8,3 +8,10 @@ def init_params():
     b2 = np.random.randn(10, 1) - 0.5
     return W1, b1, W2, b2
 
+def ReLU(Z): 
+    relu = np.maximum(0, Z) # element wise max
+    return relu
+
+def forward_pass(W1, b1, W2, b2, X): 
+    Z1 = W1.dot(X) + b1 
+    A1 = ReLU(Z1)
