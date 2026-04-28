@@ -13,10 +13,19 @@ def ReLU(Z):
     return relu
 
 def softmax(Z): 
-    return exp(Z) / np.sum(exp(Z)) 
+    return np.exp(Z) / np.sum(np.exp(Z), axis=0) # exp = e^x
 
 def forward_pass(W1, b1, W2, b2, X): 
     Z1 = W1.dot(X) + b1 
     A1 = ReLU(Z1)
     Z2 = W1.dot(A1) + b2 
     A2 = softmax(Z2) 
+
+def one_hot(Y): 
+    one_hot_Y = np.zeros(((Y.size, Y.max() + 1))) # 10 output classes
+    oen_hot_Y[np.arange(Y.size), Y] = 1 # specify which row should be 1 
+    one_hot_Y = one_hot_Y.T
+    return one_hot_Y 
+    
+def back_prop(Z1, Z2, W2, b2 Y, A1, A2): 
+    
